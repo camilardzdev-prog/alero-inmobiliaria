@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+.dev.vars*
+.vscode/
+.DS_Store
+Thumbs.db
+
+vista.png

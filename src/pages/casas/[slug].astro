@@ -1,0 +1,18 @@
+---
+import Layout from '../../Layout.astro'
+import { casas, precio, consulta, type Casa } from '../../data/casas'
+export function getStaticPaths(){return casas.map(c=>({params:{slug:c.slug},props:{c}}))}
+interface Props {c:Casa}
+const {c}=Astro.props
+---
+<Layout title={c.titulo} description={c.descripcion}>
+<a class="block my-6" href="/#propiedades">← Todas las propiedades</a>
+<article class="grid lg:grid-cols-2 items-center gap-10 pb-20">
+<img class="w-full rounded-3xl object-cover aspect-square" src={'/casas/'+c.foto+'.webp'} alt={c.titulo}/>
+<div><p class="eyebrow">{c.operacion} · {c.zona}</p><h1 class="mt-5">{c.titulo}</h1>
+<h3 class="my-6">{precio(c)}</h3>
+<strong>{c.dormitorios} dormitorios · {c.banos} baños · {c.metros} m²</strong>
+<p class="my-6 max-w-lg">{c.descripcion}</p>
+<a class="btn" href={consulta(c.titulo+' en '+c.zona)}>Coordinar visita por WhatsApp ↗</a>
+<p class="text-xs mt-4">Propiedad ficticia de demostración.</p></div>
+</article></Layout>
