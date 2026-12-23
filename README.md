@@ -75,7 +75,7 @@ Las 40 pruebas recorren el sitio en Chrome. Revisan la búsqueda, las fichas, el
 
 ## Publicación
 
-En cada cambio, GitHub Actions revisa las dependencias, los tipos y las pruebas. La demo está en Cloudflare Workers, con la configuración en `wrangler.jsonc`.
+En cada cambio, GitHub Actions revisa las dependencias, los tipos y las pruebas. Cloudflare publica la demo cuando el cambio llega a `main`, con la configuración de `wrangler.jsonc`.
 
 Para usar otro dominio, se cambia la dirección en `astro.config.mjs` o se define `SITE_URL` al compilar.
 
