@@ -36,7 +36,7 @@ Las fotos se preparan en varios tamaños. Al abrir la portada se descargan unos 
 
 ## Cómo está organizado
 
-Está hecho con Astro, TypeScript y Tailwind CSS. Las pruebas usan Playwright.
+Está hecho con Astro, TypeScript y Tailwind CSS. Las pruebas usan Playwright y axe.
 
 | Carpeta | Qué contiene |
 | --- | --- |
@@ -44,8 +44,9 @@ Está hecho con Astro, TypeScript y Tailwind CSS. Las pruebas usan Playwright.
 | `src/components` | Buscador, carrusel, tarjeta y galería |
 | `src/scripts` | Comportamiento de cada parte del sitio |
 | `src/data` | Propiedades, zonas y textos |
-| `src/utils` | Precios, casas similares, mapa y WhatsApp |
+| `src/utils` | Precios, casas similares, mapa, WhatsApp y datos para buscadores |
 | `src/styles` | Estilos separados por tema |
+| `pruebas` | Pruebas del catálogo, las fichas, la accesibilidad y la publicación |
 
 ## Cómo probarlo
 
@@ -64,12 +65,28 @@ npm run build
 npm test
 ```
 
+## Calidad
+
+Medí el inicio y la ficha de Casa del Lago con Lighthouse, en mi computadora y simulando un celular. El resultado fue 100 en rendimiento, accesibilidad y buenas prácticas.
+
+En SEO da 69 porque el sitio pide no aparecer en los buscadores: no quiero que alguien encuentre en Google una casa que no existe. Con esa opción desactivada, da 100.
+
+Las 40 pruebas recorren el sitio en Chrome. Revisan la búsqueda, las fichas, el uso con teclado, los enlaces, las cabeceras de seguridad y las reglas automáticas de WCAG 2.2 AA. Eso no reemplaza una revisión con personas que usan lectores de pantalla.
+
+## Publicación
+
+En cada cambio, GitHub Actions revisa las dependencias, los tipos y las pruebas. Si todo pasa en `main`, puede publicar el sitio en Cloudflare Workers. Para activarlo hay que cargar en el repositorio:
+
+- los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`;
+- la variable `SITE_URL`, con la dirección completa del sitio.
+
+Sin `SITE_URL`, se verifica pero no se publica.
+
 ## Para adaptarlo
 
 - **Casas y fotos:** se editan en `src/data/casas.ts`. Las fotos van en `src/assets/casas`, en formato `.webp`.
 - **WhatsApp:** el número se carga en `src/utils/whatsapp.ts`. Ahora está vacío y WhatsApp pide elegir a quién escribir.
-- **Dominio:** hay que definir `SITE_URL` al compilar para que la vista previa funcione al compartir enlaces.
-- **Buscadores:** el sitio pide no aparecer en Google porque la inmobiliaria es ficticia. Eso se cambia en `src/Layout.astro` y `public/_headers`.
+- **Buscadores:** el sitio pide no aparecer en Google porque la inmobiliaria es ficticia. Para un sitio real, se compila con `INDEXAR=true`.
 - **Dependencias:** los `overrides` de `package.json` corrigen avisos de seguridad de SVGO. Conviene revisarlos al actualizar.
 
 ## Créditos de las fotos
