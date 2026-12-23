@@ -1,0 +1,77 @@
+.card img {
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  transition: transform .4s;
+}
+.card:hover img {
+  transform: scale(1.045);
+}
+.card span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 15px;
+  background: #fff;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  margin-top: 14px;
+  color: #475a4e;
+}
+.spec svg {
+  width: 17px;
+}
+.spec svg:not(:first-child) {
+  margin-left: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+.tabs button {
+  padding: 10px 22px;
+  border: 1px solid #cfd7ce;
+  border-radius: 40px;
+}
+.tabs button[aria-pressed=true] {
+  background: var(--green);
+  color: white;
+}
+.barra-resultados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 20px 0 28px;
+}
+.barra-resultados p {
+  font-weight: 650;
+}
+.orden {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 14px;
+}
+#limpiar {
+  min-height: 28px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .tabs button {
+    padding: 8px 17px;
+  }
+  .orden {
+    width: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowLeft, ArrowRight, MapPin } from '@lucide/astro'
+import type { Casa } from '../data/casas'
+interface Props { casas: Casa[] }
+const { casas } = Astro.props
+---
+<div class="cover" role="region" aria-label="Casas destacadas">
+  {casas.map((casa, i) => (
+    <a class="slide" hidden={i !== 0} href={`/casas/${casa.slug}/`} data-nombre={`${casa.titulo}, ${casa.zona}`}>
+      <Image
+        src={casa.fotos[0]!.src} alt={casa.titulo}
+        widths={[480, 800, 1200]} sizes="(max-width: 900px) 90vw, 700px" width={1200} quality={72}
+        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'}
+      />
+      <span><MapPin size={16} />{casa.zona}, Buenos Aires</span>
+    </a>
+  ))}
+  <div class="arrows">
+    <button id="carrusel-anterior" aria-label="Casa anterior"><ArrowLeft /></button>
+    <button id="carrusel-siguiente" aria-label="Casa siguiente"><ArrowRight /></button>
+  </div>
+  <p id="carrusel-estado" class="sr-only" aria-live="polite"></p>
+</div>
+<script src="../scripts/carrusel.ts"></script>

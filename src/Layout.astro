@@ -1,34 +1,72 @@
 ---
 import './styles/site.css'
-import {Menu, MessageCircle} from '@lucide/astro'
-import {consulta} from './data/casas'
-interface Props {title:string; description:string}
-const {title,description}=Astro.props
-const links=['Inicio','Propiedades','Nosotros','Opiniones','Preguntas']
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import { ArrowUp, Menu, MessageCircle } from '@lucide/astro'
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
+import serifItalica from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url'
+import fotoPortada from './assets/casas/del-lago-frente.webp'
+import { consulta } from './utils/whatsapp'
+interface Props { title: string; description: string; imagen?: ImageMetadata; imagenAlt?: string; asunto?: string }
+const {
+  title, description, asunto, imagen = fotoPortada,
+  imagenAlt = 'Casa moderna con galería y pileta en Zona Norte',
+} = Astro.props
+const links = ['Inicio', 'Propiedades', 'Nosotros', 'Opiniones', 'Preguntas']
+// En el inicio, los enlaces internos no recargan la página ni borran los filtros de la URL.
+const base = Astro.url.pathname === '/' ? '' : '/'
+const titulo = `${title} | Alero Inmobiliaria`
+const url = new URL(Astro.url.pathname, Astro.site)
+const vista = await getImage({ src: imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 })
+const vistaUrl = new URL(vista.src, Astro.site)
 ---
 <!doctype html>
 <html lang="es-AR">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{title} | Alero Inmobiliaria</title>
-<meta name="description" content={description}/>
-<meta name="robots" content="noindex,nofollow"/>
-<link rel="icon" href="/alero.svg"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="canonical" href={url} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alero Inmobiliaria" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={vistaUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imagenAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/alero.svg" />
+  {[manrope, serif, serifItalica].map(fuente => <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />)}
 </head>
 <body id="inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="wrap flex items-center justify-between">
-<a class="brand" href="/"><img src="/alero.svg" alt="" width="43" height="43"/>Alero</a>
-<nav class="hidden lg:flex gap-9">{links.map(l=><a href={'/#'+l.toLowerCase()}>{l}</a>)}</nav>
-<div class="flex items-center gap-4">
-<a class="btn" href={consulta()}><MessageCircle size={18}/> Contactanos</a>
-<details class="lg:hidden"><summary aria-label="Menú"><Menu/></summary>
-<nav>{links.map(l=><a href={'/#'+l.toLowerCase()}>{l}</a>)}</nav></details>
-</div>
+  <a class="brand" href="/"><img src="/alero.svg" alt="" width="43" height="43" />Alero</a>
+  <nav aria-label="Principal" class="hidden lg:flex gap-9">{links.map(l => <a href={`${base}#${l.toLowerCase()}`}>{l}</a>)}</nav>
+  <div class="flex items-center gap-4">
+    <a class="btn" href={consulta(asunto)}><MessageCircle size={18} /> Contactanos</a>
+    <details class="lg:hidden">
+      <summary aria-label="Menú"><Menu /></summary>
+      <nav aria-label="Menú">{links.map(l => <a href={`${base}#${l.toLowerCase()}`}>{l}</a>)}</nav>
+    </details>
+  </div>
 </header>
-<main class="wrap"><slot/></main>
+<main id="contenido" class="wrap" tabindex="-1"><slot /></main>
 <footer class="wrap py-10">
-<div class="flex flex-wrap justify-between gap-6 items-center"><a class="brand" href="/"><img src="/alero.svg" alt="" width="40" height="40"/>Alero</a><span>Zona Norte · Buenos Aires, Argentina</span><a href="#inicio">Volver arriba ↑</a></div>
-<p class="mt-8 text-xs">© 2026 Alero Inmobiliaria · Sitio de demostración. Propiedades, precios y testimonios ficticios. Fotos ilustrativas de Unsplash. Los enlaces de contacto abren WhatsApp para elegir destinatario.</p>
+  <div class="flex flex-wrap justify-between gap-6 items-center">
+    <a class="brand" href="/"><img src="/alero.svg" alt="" width="40" height="40" />Alero</a>
+    <span>Zona Norte · Buenos Aires, Argentina</span>
+    <a class="enlace" href="#inicio">Volver arriba <ArrowUp size={16} /></a>
+  </div>
+  <p class="mt-8">Diseño y desarrollo: <strong>Aemi Code</strong> · <a class="enlace-caso" href="/proyecto/">Ver el caso del proyecto</a></p>
+  <p class="mt-3 text-xs">© 2026 Alero Inmobiliaria · Sitio de demostración. Propiedades, precios y testimonios ficticios. Fotos ilustrativas de Unsplash. Los enlaces de contacto abren WhatsApp para elegir destinatario.</p>
 </footer>
-</body></html>
+<script src="./scripts/menu.ts"></script>
+</body>
+</html>

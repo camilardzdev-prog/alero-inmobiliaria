@@ -1,0 +1,41 @@
+---
+import { BedDouble, KeyRound, MapPin, Search, Wallet } from '@lucide/astro'
+import { zonas } from '../data/casas'
+import { dolares, topesDePrecio } from '../utils/propiedades'
+---
+<form action="#propiedades" id="buscador">
+  <label>
+    <KeyRound />Operación
+    <select name="op">
+      <option value="">Comprar o alquilar</option>
+      <option value="Venta">Comprar</option>
+      <option value="Alquiler">Alquilar</option>
+    </select>
+  </label>
+  <label>
+    <MapPin />Ubicación
+    <select name="zona">
+      <option value="">Todas las zonas</option>
+      {Object.keys(zonas).map(zona => <option value={zona}>{zona}</option>)}
+    </select>
+  </label>
+  <label>
+    <BedDouble />Dormitorios
+    <select name="dorm">
+      <option value="">Cualquiera</option>
+      {[2, 3, 4, 5].map(n => <option value={n}>{n} o más</option>)}
+    </select>
+  </label>
+  <label>
+    <Wallet />Precio
+    <select name="precio">
+      <option value="">Sin límite</option>
+      {Object.entries(topesDePrecio).map(([op, topes]) => (
+        <optgroup label={op === 'Alquiler' ? 'Alquiler por mes' : op}>
+          {topes.map(tope => <option value={tope} data-op={op}>Hasta {dolares(tope)}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </label>
+  <button class="btn"><Search size={20} />Buscar</button>
+</form>

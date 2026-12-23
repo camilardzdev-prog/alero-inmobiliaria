@@ -1,0 +1,235 @@
+/* Fuentes de respaldo con las mismas medidas, para que el texto no se mueva al cargar las definitivas. */
+@font-face {
+  font-family: 'Respaldo Titulos';
+  src: local('Georgia');
+  size-adjust: 75.74%;
+  ascent-override: 130.7%;
+  descent-override: 40.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Respaldo Titulos';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 78.35%;
+  ascent-override: 126.4%;
+  descent-override: 39.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Respaldo Texto';
+  src: local('Arial');
+  size-adjust: 101.5%;
+  ascent-override: 105.4%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+:root {
+  --green: #315846;
+  --line: #dde2da;
+  color: #192e25;
+  background: #fbfaf6;
+  font: 16px/1.6 'Manrope Variable', 'Respaldo Texto', sans-serif;
+}
+.wrap {
+  width: min(90%, 1300px);
+  margin: auto;
+}
+header {
+  height: 100px;
+  position: relative;
+  z-index: 3;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: bold 36px/1 'Manrope Variable', 'Respaldo Texto', sans-serif;
+  letter-spacing: -2px;
+}
+nav,
+button,
+.btn,
+summary {
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+}
+nav a:hover,
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.btn {
+  background: var(--green);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 40px;
+  transition: background .2s;
+}
+.btn:hover {
+  background: #193d30;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+header details nav {
+  position: absolute;
+  right: 0;
+  top: 85%;
+  padding: 22px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px #0002;
+  display: grid;
+  gap: 16px;
+  min-width: 200px;
+}
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 750;
+  font-size: 12px;
+}
+h1,
+h2 {
+  font-family: 'Instrument Serif', 'Respaldo Titulos', Georgia, serif;
+  line-height: 1;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(68px, 7.25vw, 108px);
+  margin: 24px 0;
+}
+em {
+  color: #52775e;
+}
+p {
+  color: #54615a;
+  line-height: 1.75;
+}
+section:not(.hero) {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--line);
+}
+h2 {
+  font-size: clamp(44px, 4.4vw, 68px);
+}
+h3 {
+  font-size: 21px;
+  letter-spacing: -.5px;
+  font-weight: 700;
+}
+.cta em {
+  color: #c9dbc2;
+}
+.cta .btn {
+  background: #fbfaf6;
+  color: #203f33;
+}
+.aviso {
+  padding: 64px 0 48px;
+  max-width: 760px;
+}
+.aviso h1 {
+  font-size: clamp(58px, 7vw, 96px);
+}
+.enlace,
+.enlace-caso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-weight: 650;
+}
+.enlace-caso {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.enlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.enlace svg {
+  color: var(--green);
+  flex: none;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+select {
+  min-height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #59645f;
+}
+:focus-visible {
+  outline: 3px solid #52775e;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 10;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: white;
+  font-weight: 650;
+}
+.saltar:focus {
+  top: 16px;
+}
+@media (max-width: 1080px) {
+  header {
+    height: 78px;
+  }
+  h1 {
+    font-size: clamp(58px, 12vw, 88px);
+  }
+  section:not(.hero,.cta) {
+    padding: 48px 0;
+  }
+}
+@media (max-width: 680px) {
+  .brand {
+    font-size: 28px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 33px;
+  }
+  header .btn {
+    font-size: 12px;
+    padding: 11px 14px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none!important;
+    animation: none!important;
+  }
+  .card:hover img {
+    transform: none;
+  }
+}

@@ -1,47 +1,94 @@
 ---
+import { ArrowUpRight, Plus, Star } from '@lucide/astro'
 import Layout from '../Layout.astro'
-import {casas, consulta, precio} from '../data/casas'
-import {MapPin, BedDouble, Bath, Maximize, Search, ArrowUpRight, ArrowLeft, ArrowRight, KeyRound, Handshake, House, Compass, Plus} from '@lucide/astro'
-const ventajas=[
- {icon:Compass,title:'Conocimiento local',text:'Te contamos cómo es vivir en cada barrio, desde los accesos hasta los colegios y parques.'},
- {icon:House,title:'Tasación de tu casa',text:'Comparamos propiedades similares de tu zona para definir un precio de publicación.'},
- {icon:Handshake,title:'Atención personal',text:'Un mismo asesor te acompaña desde la primera charla hasta la firma.'},
- {icon:KeyRound,title:'Visitas a tu ritmo',text:'Organizamos recorridos por zona para que puedas comparar varias casas en una salida.'}]
-const faq=[
- ['¿Cómo coordino una visita?', 'Abrí la ficha de la casa y elegí «Coordinar visita por WhatsApp». Contanos qué días y horarios te sirven.'],
- ['¿Qué necesito para alquilar?', 'Los requisitos varían según la propiedad. Consultanos por las garantías, la documentación y los gastos de ingreso de cada casa.'],
- ['¿Puedo ofrecer mi casa en venta o alquiler?', 'Sí. Escribinos con el barrio, los metros y el estado general de la casa para coordinar una tasación.'],
- ['¿En qué zonas trabajan?', 'Nos especializamos en San Isidro, Pilar y Nordelta, en la zona norte del Gran Buenos Aires.']]
+import Buscador from '../components/Buscador.astro'
+import Carrusel from '../components/Carrusel.astro'
+import Tarjeta from '../components/Tarjeta.astro'
+import { casas } from '../data/casas'
+import { opiniones, preguntas, ventajas } from '../data/contenido'
+import { consulta } from '../utils/whatsapp'
+const portada = ['del-lago', 'los-tilos', 'del-bosque'].map(slug => casas.find(casa => casa.slug === slug)!)
+const pestanas = [
+  { valor: '', texto: 'Todas' },
+  { valor: 'Venta', texto: 'Venta' },
+  { valor: 'Alquiler', texto: 'Alquiler' },
+]
 ---
 <Layout title="Casas en venta y alquiler en Zona Norte" description="Explorá casas en San Isidro, Pilar y Nordelta. Compará precios, superficies y dormitorios con Alero Inmobiliaria.">
-<section class="hero">
-<div class="intro"><div class="eyebrow flex items-center gap-3"><span class="w-9 h-px bg-current"></span> Inmobiliaria · Zona Norte</div>
-<h1>Encontrá tu<br/>próximo <em>hogar.</em></h1>
-<p>Casas en venta y alquiler en Zona Norte, Buenos Aires. Te acompañamos en cada paso de la búsqueda.</p>
-</div>
-<div class="cover">
-{[1,0,3].map((n,i)=><a class="slide" hidden={i!==0} href={'/casas/'+casas[n]!.slug+'/'}><img fetchpriority={i===0?'high':'low'} src={'/casas/'+n+'.webp'} alt={casas[n]!.titulo}/><span><MapPin size={16}/>{casas[n]!.zona}, Buenos Aires</span></a>)}
-<div class="arrows"><button aria-label="Anterior"><ArrowLeft/></button><button aria-label="Siguiente"><ArrowRight/></button></div>
-</div>
-<form action="#propiedades" id="buscador">
-<label><KeyRound/>Operación<select name="op"><option value="">Comprar o alquilar</option><option value="Venta">Comprar</option><option value="Alquiler">Alquilar</option></select></label>
-<label><MapPin/>Ubicación<select name="zona"><option value="">Todas las zonas</option>{Array.from(new Set(casas.map(c=>c.zona))).map(z=><option>{z}</option>)}</select></label>
-<label><BedDouble/>Dormitorios<select name="dorm"><option value="0">Cualquiera</option>{[2,3,4,5].map(n=><option value={n}>{n} o más</option>)}</select></label>
-<button class="btn"><Search size={20}/>Buscar</button>
-</form></section>
-<section id="propiedades">
-<div class="flex flex-wrap gap-5 items-end justify-between mb-8"><h2>Propiedades <em>destacadas</em></h2>
-<div class="tabs">{['Todas','Venta','Alquiler'].map((t,i)=><button aria-pressed={i===0}>{t}</button>)}</div></div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10" aria-live="polite">
-{casas.map(c=><a class="card" href={'/casas/'+c.slug+'/'} data-op={c.operacion} data-zona={c.zona} data-dorm={c.dormitorios}>
-<div class="relative overflow-hidden rounded-2xl"><img loading="lazy" src={'/casas/'+c.foto+'.webp'} alt={c.titulo}/><span>{c.operacion}</span></div>
-<h3 class="flex justify-between items-center mt-4">{precio(c)}<ArrowUpRight size={21}/></h3>
-<p>{c.titulo} · {c.zona}</p><div class="spec"><BedDouble/>{c.dormitorios} dorm.<Bath/>{c.banos} baños<Maximize/>{c.metros} m²</div></a>)}
-<p id="empty" hidden>No hay casas con esos filtros.</p></div>
-<button id="reset" hidden class="mt-6 underline">Limpiar filtros</button></section>
-<section id="nosotros"><h2>¿Por qué elegir <em>Alero?</em></h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-10">{ventajas.map(({icon:Icon,title,text})=><article><Icon size={32}/><h3 class="mt-6 mb-2">{title}</h3><p>{text}</p></article>)}</div></section>
-<section id="opiniones"><h2>Historias de <em>clientes</em></h2><div class="grid md:grid-cols-3 gap-5 mt-8">{[['Lucía · Pilar','En una sola tarde vimos tres casas cerca del colegio. Nos quedamos con la del jardín.'],['Martín · San Isidro','Era mi primer alquiler y me explicaron los gastos antes de ir a la visita.'],['Sofía · Nordelta','Nos ayudaron a ponerle precio a la casa y coordinaron las visitas mientras trabajábamos.']].map(([n,t])=><blockquote><div class="tracking-widest text-[#9b6f34]">★★★★★</div><p class="my-5">“{t}”</p><strong>{n}</strong></blockquote>)}</div></section>
-<section id="preguntas" class="grid md:grid-cols-2 gap-6"><h2>Preguntas <em>frecuentes</em></h2><div>{faq.map(([q,a])=><details><summary class="flex justify-between items-center gap-2">{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></section>
-<section class="cta"><h2>¿Querés vender o alquilar <em>tu casa?</em></h2><a class="btn" href={consulta('una tasación de mi casa')}>Solicitar tasación <ArrowUpRight size={18}/></a></section>
-<script src="/catalogo.js" is:inline defer></script>
+  <section class="hero">
+    <div class="intro">
+      <div class="eyebrow flex items-center gap-3"><span class="w-9 h-px bg-current"></span>Inmobiliaria · Zona Norte</div>
+      <h1>Encontrá tu<br />próximo <em>hogar.</em></h1>
+      <p>Casas en venta y alquiler en Zona Norte, Buenos Aires. Te acompañamos en cada paso de la búsqueda.</p>
+    </div>
+    <Carrusel casas={portada} />
+    <Buscador />
+  </section>
+  <section id="propiedades">
+    <div class="flex flex-wrap gap-5 items-end justify-between">
+      <h2>Propiedades <em>destacadas</em></h2>
+      <div class="tabs" role="group" aria-label="Operación">
+        {pestanas.map(({ valor, texto }) => <button value={valor} aria-pressed={valor === ''}>{texto}</button>)}
+      </div>
+    </div>
+    <div class="barra-resultados">
+      <p id="cantidad" role="status">{casas.length} casas</p>
+      <button id="limpiar" hidden>Limpiar filtros</button>
+      <label class="orden">
+        Ordenar por
+        <select name="orden">
+          <option value="">Destacadas</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+          <option value="metros-desc">Mayor superficie</option>
+        </select>
+      </label>
+    </div>
+    <div id="resultados" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+      {casas.map(casa => <Tarjeta casa={casa} />)}
+    </div>
+    <p id="vacio" hidden>No hay casas con esos filtros. Probá con otra zona o un precio más alto.</p>
+  </section>
+  <section id="nosotros">
+    <h2>¿Por qué elegir <em>Alero?</em></h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-10">
+      {ventajas.map(({ icono: Icono, titulo, texto }) => (
+        <article>
+          <Icono size={32} />
+          <h3 class="mt-6 mb-2">{titulo}</h3>
+          <p>{texto}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section id="opiniones">
+    <h2>Historias de <em>clientes</em></h2>
+    <div class="grid md:grid-cols-3 gap-5 mt-8">
+      {opiniones.map(({ autor, texto }) => (
+        <blockquote>
+          <div class="estrellas" role="img" aria-label="5 de 5 estrellas">
+            {Array.from({ length: 5 }, () => <Star size={15} />)}
+          </div>
+          <p class="my-5">“{texto}”</p>
+          <strong>{autor}</strong>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+  <section id="preguntas" class="grid md:grid-cols-2 gap-6">
+    <h2>Preguntas <em>frecuentes</em></h2>
+    <div>
+      {preguntas.map(({ pregunta, respuesta }) => (
+        <details>
+          <summary class="flex justify-between items-center gap-2">{pregunta}<Plus size={18} /></summary>
+          <p>{respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="cta">
+    <h2>¿Querés vender o alquilar <em>tu casa?</em></h2>
+    <a class="btn" href={consulta('una tasación de mi casa')}>Solicitar tasación <ArrowUpRight size={18} /></a>
+  </section>
+  <script src="../scripts/catalogo.ts"></script>
 </Layout>

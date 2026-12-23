@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets'
+import { ArrowUpRight, Bath, BedDouble, Maximize } from '@lucide/astro'
+import type { Casa } from '../data/casas'
+import { precio } from '../utils/propiedades'
+interface Props { casa: Casa }
+const { casa } = Astro.props
+const foto = casa.fotos[0]!
+---
+<a class="card" href={`/casas/${casa.slug}/`} data-op={casa.operacion} data-zona={casa.zona} data-dorm={casa.dormitorios} data-precio={casa.precio} data-metros={casa.metros}>
+  <div class="relative overflow-hidden rounded-2xl">
+    <Image src={foto.src} alt={foto.alt} widths={[400, 640, 840]} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 420px" width={840} quality={72} />
+    <span>{casa.operacion}</span>
+  </div>
+  <h3 class="flex justify-between items-center mt-4">{precio(casa)}<ArrowUpRight size={21} /></h3>
+  <p>{casa.titulo} · {casa.zona}</p>
+  <div class="spec">
+    <BedDouble />{casa.dormitorios} dorm.
+    <Bath />{casa.banos} baños
+    <Maximize />{casa.metros} m²
+  </div>
+</a>

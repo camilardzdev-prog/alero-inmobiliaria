@@ -1,0 +1,238 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  margin-top: 15px;
+}
+.intro {
+  padding: clamp(40px, 5vw, 80px) 12px 160px 0;
+}
+.intro p {
+  max-width: 405px;
+  font-size: 17px;
+}
+.cover,
+.slide,
+.slide img {
+  border-radius: 26px;
+}
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: #e8ebe5;
+}
+.slide,
+.slide img,
+.slide:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide:after {
+  content: '';
+  background: linear-gradient(0deg, #081e1c85, transparent 42%);
+}
+.slide span {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  background: #142821a6;
+  backdrop-filter: blur(9px);
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+.arrows {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  color: white;
+}
+.arrows button {
+  padding: 11px;
+  border: 1px solid #fffb;
+  border-radius: 50%;
+  background: #14282166;
+  backdrop-filter: blur(6px);
+}
+.arrows button:hover {
+  background: #142821b3;
+}
+.arrows svg {
+  width: 20px;
+  height: 20px;
+}
+#buscador {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  z-index: 2;
+  width: min(86%, 1080px);
+  display: flex;
+  align-items: center;
+  padding: 22px;
+  background: white;
+  border: 1px solid #00000008;
+  border-radius: 20px;
+  box-shadow: 0 14px 45px #24362916;
+}
+#buscador label {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 0 18px;
+  border-right: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 750;
+}
+#buscador label:first-child {
+  padding-left: 6px;
+}
+#buscador label:last-of-type {
+  border: none;
+}
+#buscador label svg {
+  width: 19px;
+  color: var(--green);
+}
+#buscador select {
+  grid-column: 1/-1;
+  width: 100%;
+}
+#buscador .btn {
+  padding: 19px 30px;
+  font-size: 16px;
+  border-radius: 14px;
+}
+blockquote {
+  background: #eff1e9;
+  padding: 28px;
+  border-radius: 18px;
+}
+#preguntas details {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+#preguntas summary {
+  font-size: 17px;
+}
+#preguntas details[open] svg {
+  transform: rotate(45deg);
+}
+#preguntas p {
+  margin-top: 12px;
+}
+section.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin: 60px auto;
+  background: #203f33;
+  color: white;
+  padding: 5%;
+  border-radius: 24px;
+}
+.estrellas {
+  display: flex;
+  gap: 4px;
+  color: #8a5f2a;
+}
+.estrellas svg {
+  fill: currentColor;
+}
+@media (max-width: 1280px) {
+  #buscador {
+    padding: 16px;
+  }
+  #buscador label {
+    padding: 0 12px;
+  }
+  #buscador .btn {
+    padding: 15px 19px;
+  }
+}
+@media (max-width: 1080px) {
+  .hero {
+    display: block;
+  }
+  .intro {
+    padding: 22px 0 28px;
+  }
+  .intro p {
+    max-width: 540px;
+  }
+  .cover {
+    height: clamp(300px, 60vw, 470px);
+  }
+  .arrows {
+    right: 18px;
+    bottom: 45px;
+  }
+  #buscador {
+    position: relative;
+    bottom: auto;
+    width: 95%;
+    margin: -26px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px 12px;
+  }
+  #buscador label,
+  #buscador label:first-child {
+    padding: 0 12px;
+    border: none;
+  }
+  #buscador .btn {
+    grid-area: 1/3/3/4;
+    align-self: center;
+  }
+}
+@media (max-width: 680px) {
+  .intro p {
+    font-size: 15px;
+  }
+  .slide span {
+    top: 16px;
+    left: 16px;
+  }
+  .cta {
+    margin: 32px auto;
+  }
+  #buscador {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px;
+  }
+  #buscador label,
+  #buscador label:first-child {
+    padding: 0;
+    font-size: 13px;
+  }
+  #buscador label svg {
+    width: 16px;
+    height: 19px;
+  }
+  #buscador select {
+    font-size: 13px;
+  }
+  #buscador .btn {
+    grid-area: auto/1/auto/-1;
+    align-self: auto;
+    padding: 12px;
+    font-size: 14px;
+  }
+}

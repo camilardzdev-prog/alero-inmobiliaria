@@ -1,0 +1,189 @@
+section.datos {
+  border-top: 1px solid var(--line);
+}
+.ficha {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  padding-bottom: 72px;
+}
+.ficha h1 {
+  font-size: clamp(54px, 6vw, 88px);
+  margin: 20px 0;
+}
+.precio {
+  font-size: 26px;
+  font-weight: 700;
+  color: #192e25;
+  letter-spacing: -.5px;
+}
+.datos dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 32px;
+}
+.datos dt,
+.incluye li,
+.enlace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.datos dt {
+  font-size: 14px;
+  color: #54615a;
+}
+.datos dd {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.datos svg,
+.incluye svg,
+.enlace svg {
+  color: var(--green);
+  flex: none;
+}
+.incluye {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.galeria {
+  min-width: 0;
+}
+#ampliar {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+#ampliar span {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 11px;
+  border-radius: 50%;
+  background: #142821a6;
+  color: white;
+}
+#foto-principal {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 26px;
+}
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.miniaturas button {
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 14px;
+}
+.miniaturas button[aria-pressed=true] {
+  border-color: var(--green);
+}
+.miniaturas img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+#visor {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #0e1b16;
+  color: white;
+}
+#visor img {
+  width: 100%;
+  height: 100%;
+  padding: 64px 0;
+  object-fit: contain;
+}
+#visor p {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  color: white;
+}
+#visor button {
+  position: absolute;
+  padding: 12px;
+  border-radius: 50%;
+  background: #142821b3;
+}
+#visor button:hover {
+  background: #365848;
+}
+#visor :focus-visible {
+  outline-color: white;
+}
+#visor-cerrar {
+  top: 14px;
+  right: 18px;
+}
+#visor-anterior,
+#visor-siguiente {
+  top: calc(50% - 24px);
+}
+#visor-anterior {
+  left: 18px;
+}
+#visor-siguiente {
+  right: 18px;
+}
+html:has(#visor[open]) {
+  overflow: hidden;
+}
+#barra-contacto {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px max(5%, calc(50% - 650px)) calc(12px + env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 30px #24362914;
+}
+#barra-contacto p {
+  display: grid;
+  line-height: 1.35;
+}
+#barra-contacto strong {
+  color: #192e25;
+  font-size: 18px;
+}
+#barra-contacto span {
+  font-size: 13px;
+}
+/* Reserva lugar para que la barra no tape el pie ni el elemento con foco. */
+html:has(#barra-contacto) {
+  scroll-padding-bottom: 100px;
+}
+body:has(#barra-contacto) footer {
+  padding-bottom: 120px;
+}
+@media (min-width: 1024px) {
+  .ficha {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+@media (max-width: 680px) {
+  #visor-anterior,
+  #visor-siguiente {
+    top: auto;
+    bottom: 28px;
+  }
+  .datos dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

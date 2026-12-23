@@ -1,0 +1,33 @@
+---
+import { getImage, Image } from 'astro:assets'
+import { ChevronLeft, ChevronRight, Expand, X } from '@lucide/astro'
+import type { Casa } from '../data/casas'
+interface Props { fotos: Casa['fotos'] }
+const { fotos } = Astro.props
+const medidas = { widths: [480, 800, 1200, 1450], width: 1200, quality: 74 }
+const principal = fotos[0]!
+const galeria = await Promise.all(
+  fotos.map(async foto => ({ ...foto, grande: await getImage({ src: foto.src, ...medidas }) })),
+)
+const unica = fotos.length === 1
+---
+<div class="galeria">
+  <button id="ampliar" aria-label="Ampliar foto">
+    <Image id="foto-principal" src={principal.src} alt={principal.alt} {...medidas} sizes="(max-width: 1023px) 90vw, 760px" loading="eager" fetchpriority="high" />
+    <span><Expand size={18} /></span>
+  </button>
+  <div class="miniaturas" role="group" aria-label="Fotos de la propiedad" hidden={unica}>
+    {galeria.map((foto, i) => (
+      <button aria-pressed={i === 0} aria-label={`Ver foto ${i + 1}: ${foto.alt}`} data-src={foto.grande.src} data-srcset={foto.grande.srcSet.attribute} data-alt={foto.alt}>
+        <Image src={foto.src} alt="" width={240} quality={65} />
+      </button>
+    ))}
+  </div>
+</div>
+<dialog id="visor" aria-label="Fotos ampliadas">
+  <img alt="" sizes="100vw" />
+  <p id="visor-contador" aria-live="polite"></p>
+  <button id="visor-cerrar" aria-label="Cerrar"><X /></button>
+  <button id="visor-anterior" aria-label="Foto anterior" hidden={unica}><ChevronLeft /></button>
+  <button id="visor-siguiente" aria-label="Foto siguiente" hidden={unica}><ChevronRight /></button>
+</dialog>

@@ -1,0 +1,49 @@
+---
+import Layout from '../Layout.astro'
+const decisiones = [
+  { titulo: 'Buscar desde el primer momento', texto: 'El buscador está en la portada y filtra por operación, zona, dormitorios y precio. Los filtros quedan en la dirección, así que una búsqueda se puede compartir o retomar.' },
+  { titulo: 'Una ficha que responde lo básico', texto: 'Cada casa muestra precio, medidas, terreno, cocheras, características, zona y opciones parecidas antes de pedir un contacto.' },
+  { titulo: 'WhatsApp como canal de contacto', texto: 'El mensaje ya incluye la casa consultada. El sitio no guarda datos personales ni necesita formularios de envío.' },
+  { titulo: 'Páginas estáticas', texto: 'Las páginas se generan al compilar. El catálogo se puede leer sin JavaScript y no hay un servidor propio que mantener.' },
+]
+const implementado = [
+  'Diseño adaptable a celular, tablet y escritorio',
+  'Catálogo con filtros que se conservan en la dirección',
+  'Seis fichas generadas desde un único archivo de datos',
+  'Galería a pantalla completa y fotos en varios tamaños',
+  'Precio y WhatsApp siempre a mano en cada ficha',
+  'Uso con teclado y lectores de pantalla',
+  'Vista previa propia de cada casa al compartir',
+  'Página 404 y cabeceras de seguridad',
+  'Pruebas automáticas en tres anchos de pantalla',
+]
+---
+<Layout title="Caso del proyecto" description="Cómo Aemi Code diseñó y desarrolló Alero, un sitio inmobiliario conceptual para Zona Norte.">
+  <div class="aviso">
+    <p class="eyebrow">Proyecto conceptual · Aemi Code</p>
+    <h1>El caso <em>Alero</em></h1>
+    <p>Diseño y desarrollo front-end de un sitio para una inmobiliaria ficticia de Zona Norte. No fue un encargo de un cliente real.</p>
+  </div>
+  <section class="grid md:grid-cols-2 gap-8">
+    <h2>El <em>problema</em></h2>
+    <p>Quien busca casa necesita comparar zona, precio y tamaño con rapidez. Una inmobiliaria chica necesita mostrar su catálogo y recibir consultas claras, sin mantener un sistema complejo.</p>
+  </section>
+  <section>
+    <h2>Las <em>decisiones</em></h2>
+    <div class="grid sm:grid-cols-2 gap-x-12 gap-y-8 mt-10">
+      {decisiones.map(d => <article><h3 class="mb-2">{d.titulo}</h3><p>{d.texto}</p></article>)}
+    </div>
+  </section>
+  <section class="grid md:grid-cols-2 gap-8">
+    <h2>Qué se <em>implementó</em></h2>
+    <ul class="list-disc pl-5 grid gap-3">{implementado.map(i => <li>{i}</li>)}</ul>
+  </section>
+  <section class="grid md:grid-cols-2 gap-8">
+    <h2>Alcance y <em>tecnología</em></h2>
+    <div>
+      <p>Astro, TypeScript y Tailwind CSS. Las pruebas usan Playwright.</p>
+      <p class="mt-4">Las propiedades, los precios y los testimonios son ficticios. El proyecto no incluye panel de carga ni base de datos: las casas se editan en un archivo.</p>
+      <a class="btn mt-8" href="/">Recorrer el sitio</a>
+    </div>
+  </section>
+</Layout>
