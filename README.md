@@ -4,7 +4,7 @@ Alero es el sitio de una inmobiliaria de la Zona Norte de Buenos Aires. Permite 
 
 > **Es una simulación.** La inmobiliaria no existe. Las propiedades, los precios y las opiniones son inventados, y ninguna casa está en venta ni en alquiler. Lo hice como proyecto de portfolio, no para un cliente.
 
-Diseño y desarrollo: **Aemi Code**.
+**[Ver la demo](https://alero-inmobiliaria.camilardzdev.workers.dev)** · Diseño y desarrollo: **Aemi Code**
 
 ## En computadora
 
