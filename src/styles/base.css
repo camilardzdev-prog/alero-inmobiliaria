@@ -1,7 +1,7 @@
 /* Fuentes de respaldo con las mismas medidas, para que el texto no se mueva al cargar las definitivas. */
 @font-face {
   font-family: 'Respaldo Titulos';
-  src: local('Georgia');
+  src: local('Georgia'), local('Gelasio'), local('Noto Serif'), local('Liberation Serif'), local('DejaVu Serif');
   size-adjust: 75.74%;
   ascent-override: 130.7%;
   descent-override: 40.9%;
@@ -10,7 +10,7 @@
 @font-face {
   font-family: 'Respaldo Titulos';
   font-style: italic;
-  src: local('Georgia Italic'), local('Georgia-Italic');
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Gelasio Italic'), local('Noto Serif Italic'), local('Liberation Serif Italic'), local('DejaVu Serif');
   size-adjust: 78.35%;
   ascent-override: 126.4%;
   descent-override: 39.6%;
@@ -18,7 +18,7 @@
 }
 @font-face {
   font-family: 'Respaldo Texto';
-  src: local('Arial');
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('DejaVu Sans');
   size-adjust: 101.5%;
   ascent-override: 105.4%;
   descent-override: 29.5%;
