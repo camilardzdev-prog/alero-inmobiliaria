@@ -75,12 +75,9 @@ Las 40 pruebas recorren el sitio en Chrome. Revisan la búsqueda, las fichas, el
 
 ## Publicación
 
-En cada cambio, GitHub Actions revisa las dependencias, los tipos y las pruebas. Si todo pasa en `main`, puede publicar el sitio en Cloudflare Workers. Para activarlo hay que cargar en el repositorio:
+En cada cambio, GitHub Actions revisa las dependencias, los tipos y las pruebas. La demo está en Cloudflare Workers, con la configuración en `wrangler.jsonc`.
 
-- los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`;
-- la variable `SITE_URL`, con la dirección completa del sitio.
-
-Sin `SITE_URL`, se verifica pero no se publica.
+Para usar otro dominio, se cambia la dirección en `astro.config.mjs` o se define `SITE_URL` al compilar.
 
 ## Para adaptarlo
 
