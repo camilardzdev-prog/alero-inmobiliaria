@@ -34,6 +34,10 @@
   content: '';
   background: linear-gradient(0deg, #081e1c85, transparent 42%);
 }
+.slide:focus-visible:after {
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 4px var(--green), inset 0 0 0 7px white;
+}
 .slide span {
   position: absolute;
   top: 24px;
@@ -63,11 +67,14 @@
   padding: 11px;
   border: 1px solid #fffb;
   border-radius: 50%;
-  background: #14282166;
+  background: #142821b3;
   backdrop-filter: blur(6px);
 }
 .arrows button:hover {
-  background: #142821b3;
+  background: #142821;
+}
+.arrows :focus-visible {
+  outline-color: white;
 }
 .arrows svg {
   width: 20px;

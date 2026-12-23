@@ -179,6 +179,9 @@ select {
   outline: 3px solid #52775e;
   outline-offset: 3px;
 }
+.cta :focus-visible {
+  outline-color: white;
+}
 main:focus {
   outline: none;
 }

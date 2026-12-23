@@ -6,6 +6,7 @@ import Carrusel from '../components/Carrusel.astro'
 import Tarjeta from '../components/Tarjeta.astro'
 import { casas } from '../data/casas'
 import { opiniones, preguntas, ventajas } from '../data/contenido'
+import { datosDelInicio } from '../utils/datosEstructurados'
 import { consulta } from '../utils/whatsapp'
 const portada = ['del-lago', 'los-tilos', 'del-bosque'].map(slug => casas.find(casa => casa.slug === slug)!)
 const pestanas = [
@@ -14,7 +15,7 @@ const pestanas = [
   { valor: 'Alquiler', texto: 'Alquiler' },
 ]
 ---
-<Layout title="Casas en venta y alquiler en Zona Norte" description="Explorá casas en San Isidro, Pilar y Nordelta. Compará precios, superficies y dormitorios con Alero Inmobiliaria.">
+<Layout title="Casas en venta y alquiler en Zona Norte" description="Explorá casas en San Isidro, Pilar y Nordelta. Compará precios, superficies y dormitorios con Alero Inmobiliaria." datos={datosDelInicio(Astro.site!)}>
   <section class="hero">
     <div class="intro">
       <div class="eyebrow flex items-center gap-3"><span class="w-9 h-px bg-current"></span>Inmobiliaria · Zona Norte</div>

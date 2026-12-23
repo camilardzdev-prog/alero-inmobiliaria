@@ -1,5 +1,6 @@
 ---
 import Layout from '../Layout.astro'
+import { datosDelProyecto } from '../utils/datosEstructurados'
 const decisiones = [
   { titulo: 'Buscar desde el primer momento', texto: 'El buscador está en la portada y filtra por operación, zona, dormitorios y precio. Los filtros quedan en la dirección, así que una búsqueda se puede compartir o retomar.' },
   { titulo: 'Una ficha que responde lo básico', texto: 'Cada casa muestra precio, medidas, terreno, cocheras, características, zona y opciones parecidas antes de pedir un contacto.' },
@@ -18,7 +19,7 @@ const implementado = [
   'Pruebas automáticas en tres anchos de pantalla',
 ]
 ---
-<Layout title="Caso del proyecto" description="Cómo Aemi Code diseñó y desarrolló Alero, un sitio inmobiliario conceptual para Zona Norte.">
+<Layout title="Caso del proyecto" description="Cómo Aemi Code diseñó y desarrolló Alero, un sitio inmobiliario conceptual para Zona Norte." datos={datosDelProyecto(Astro.site!)}>
   <div class="aviso">
     <p class="eyebrow">Proyecto conceptual · Aemi Code</p>
     <h1>El caso <em>Alero</em></h1>

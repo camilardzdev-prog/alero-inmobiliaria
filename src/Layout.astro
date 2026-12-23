@@ -7,10 +7,11 @@ import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-norma
 import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
 import serifItalica from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url'
 import fotoPortada from './assets/casas/del-lago-frente.webp'
+import { indexable } from './utils/sitio'
 import { consulta } from './utils/whatsapp'
-interface Props { title: string; description: string; imagen?: ImageMetadata; imagenAlt?: string; asunto?: string }
+interface Props { title: string; description: string; imagen?: ImageMetadata; imagenAlt?: string; asunto?: string; datos?: object[]; sinIndice?: boolean }
 const {
-  title, description, asunto, imagen = fotoPortada,
+  title, description, asunto, datos = [], sinIndice = false, imagen = fotoPortada,
   imagenAlt = 'Casa moderna con galería y pileta en Zona Norte',
 } = Astro.props
 const links = ['Inicio', 'Propiedades', 'Nosotros', 'Opiniones', 'Preguntas']
@@ -28,7 +29,7 @@ const vistaUrl = new URL(vista.src, Astro.site)
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titulo}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex,nofollow" />
+  <meta name="robots" content={indexable && !sinIndice ? 'index,follow' : 'noindex,nofollow'} />
   <link rel="canonical" href={url} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Alero Inmobiliaria" />
@@ -41,6 +42,7 @@ const vistaUrl = new URL(vista.src, Astro.site)
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imagenAlt} />
   <meta name="twitter:card" content="summary_large_image" />
+  {datos.map(dato => <script is:inline type="application/ld+json" set:html={JSON.stringify(dato).replaceAll('<', '\\u003c')} />)}
   <link rel="icon" href="/alero.svg" />
   {[manrope, serif, serifItalica].map(fuente => <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />)}
 </head>
