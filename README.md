@@ -1,8 +1,8 @@
 # Alero Inmobiliaria
 
-Alero es el sitio de una inmobiliaria de la Zona Norte de Buenos Aires. Permite buscar casas en venta o alquiler, ver los detalles de cada una y consultar por WhatsApp.
+Hice Alero para probar cómo se siente buscar una casa desde el celular. Podés comparar precios, recorrer las fotos y volver a los resultados sin tener que cargar los filtros otra vez.
 
-> **Es una simulación.** La inmobiliaria no existe. Las propiedades, los precios y las opiniones son inventados, y ninguna casa está en venta ni en alquiler. Lo hice como proyecto de portfolio, no para un cliente.
+Es una demo de portfolio ambientada en la Zona Norte de Buenos Aires. La inmobiliaria, las propiedades, los precios y las opiniones son ficticios.
 
 **[Ver la demo](https://alero-inmobiliaria.camilardzdev.workers.dev)** · Diseño y desarrollo: **Aemi Code**
 
@@ -18,21 +18,17 @@ Alero es el sitio de una inmobiliaria de la Zona Norte de Buenos Aires. Permite 
 | --- | --- |
 | ![Inicio de Alero en un celular](docs/celular-inicio.webp) | ![Ficha de Casa del Lago en un celular](docs/celular-ficha.webp) |
 
-## Qué se puede hacer
+## Una búsqueda de ejemplo
 
-- Filtrar por operación, zona, dormitorios y precio, y ordenar los resultados.
-- Compartir una búsqueda: los filtros quedan guardados en la dirección.
-- Ver las fotos a pantalla completa y pasarlas con el dedo o el teclado.
-- Consultar por WhatsApp con un mensaje que ya nombra la casa.
-- Ver propiedades parecidas y volver a los resultados sin perder la búsqueda.
+Probá buscar [casas en alquiler en Pilar](https://alero-inmobiliaria.camilardzdev.workers.dev/?op=Alquiler&zona=Pilar#propiedades). Abrí Casa del Bosque, recorré la galería con el teclado o deslizando las fotos y elegí **Volver a los resultados**. Vas a encontrar los mismos filtros.
 
-## Por qué está hecho así
+Guardé la búsqueda en la URL para que puedas compartirla. La ficha también consulta `sessionStorage` para armar el enlace de vuelta. Si el navegador bloquea ese almacenamiento, el buscador sigue funcionando.
 
-Quien busca casa quiere comparar rápido la zona, el precio y el tamaño. Por eso el buscador está en la portada y cada ficha muestra esos datos antes de pedir un contacto.
+## Por qué elegí un sitio estático
 
-El sitio es estático: no tiene base de datos ni guarda información personal. Tampoco tiene un panel de carga, así que las casas se editan en un archivo.
+Con seis casas de ejemplo me alcanzaba con un [archivo de datos](src/data/casas.ts). Astro genera una página por propiedad y el navegador se encarga de filtrar y ordenar las tarjetas. No hay base de datos ni panel de administración.
 
-Las fotos se preparan en varios tamaños. Al abrir la portada se descargan unos 200 KB de imágenes en celular y 330 KB en computadora. Antes de ese cambio, las seis fotos sumaban 1,6 MB.
+Preparé las fotos en varios tamaños. Las seis originales sumaban 1,6 MB. Al abrir la portada se descargan unos 200 KB de imágenes en el celular y 330 KB en la computadora.
 
 ## Cómo está organizado
 
@@ -57,7 +53,7 @@ npm ci
 npm run dev
 ```
 
-Para revisar los tipos, compilar y correr las pruebas:
+Para revisar los tipos y probar el sitio compilado, ejecutá estos comandos en orden.
 
 ```sh
 npm run check
@@ -65,7 +61,7 @@ npm run build
 npm test
 ```
 
-## Calidad
+## Rendimiento y accesibilidad
 
 Medí el inicio y la ficha de Casa del Lago con Lighthouse, en mi computadora y simulando un celular. El resultado fue 100 en rendimiento, accesibilidad y buenas prácticas.
 

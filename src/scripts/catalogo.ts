@@ -88,7 +88,7 @@ limpiar.addEventListener('click', () => {
   // El botón se oculta: el foco pasa al primer filtro para no perderse.
   campos.op.focus({ preventScroll: true })
 })
-// pageshow también se dispara al volver con el botón Atrás.
+// Al volver con Atrás, el navegador puede restaurar la página sin recargarla.
 window.addEventListener('pageshow', () => {
   leerUrl()
   actualizar()
